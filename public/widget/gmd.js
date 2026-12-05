@@ -85,7 +85,7 @@
     </div>
     <div class="gmd__calc-out" id="calc-out"></div>
     <div class="gmd__note">Illustration only. Assumes yearly compounding, tax at your slab plus 4% cess on interest each year, and constant inflation (default: latest CPI). Actual FD terms, TDS and future inflation will differ. Not investment advice.</div>
-    <div class="gmd__cta"><a id="calc-wa" href="https://wa.me/919405908605" target="_blank" rel="noopener">Discuss My Savings on WhatsApp</a></div>
+    <div class="gmd__cta"><a id="calc-wa" href="https://wa.me/917264929001" target="_blank" rel="noopener">Discuss My Savings on WhatsApp</a></div>
   </div>
 
   <div class="gmd__card">
@@ -151,7 +151,7 @@
   </div>
 
   <div class="gmd__cta" data-mode="public">
-    <a href="https://wa.me/919405908605?text=Hi%2C%20I%20saw%20the%20Global%20Markets%20page%20on%20advisor4u.in" target="_blank" rel="noopener">Chat with Us on WhatsApp</a>
+    <a href="https://wa.me/917264929001?text=Hi%2C%20I%20saw%20the%20Global%20Markets%20page%20on%20advisor4u.in" target="_blank" rel="noopener">Chat with Us on WhatsApp</a>
   </div>
 
   <div class="gmd__print-foot">
@@ -729,7 +729,7 @@
       out.appendChild(stat('Real return a year', (realRate >= 0 ? '+' : '\u2212') + Math.abs(realRate).toFixed(2) + '%', realRate >= 0 ? 'is-up' : 'is-down'));
       var msg = 'Hi, I used the FD calculator on advisor4u.in. ' + inr(p) + ' for ' + n + ' years at ' + (r * 100).toFixed(2) +
         '% works out to ' + inr(today) + " in today's money. I'd like to discuss my savings.";
-      $('calc-wa').href = 'https://wa.me/919405908605?text=' + encodeURIComponent(msg);
+      $('calc-wa').href = 'https://wa.me/917264929001?text=' + encodeURIComponent(msg);
     }
     ids.forEach(function (id) { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
     update();
