@@ -1,0 +1,45 @@
+name: Update Global Economics JSON
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 08:00 IST; GitHub may start scheduled runs late.
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-global-economics.yml", "scripts/fetch_global_economics.py", "tests/test_fetch_global_economics.py"]
+
+permissions:
+  contents: write
+  actions: write # Dispatch the repository's existing GitHub Pages pipeline.
+
+concurrency:
+  group: global-economics-update
+  cancel-in-progress: false
+
+jobs:
+  fetch-macro:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check parsers and outage behavior
+        run: python -m unittest discover -s tests -p test_fetch_global_economics.py
+      - name: Fetch verified macro observations
+        run: python scripts/fetch_global_economics.py
+      - name: Commit only changed feed files
+        id: commit
+        run: |
+          before="$(git rev-parse HEAD)"
+          bash scripts/commit_log.sh "chore: refresh global economics feed" data/global-economics.json public/data/global-economics.json
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish GitHub Pages mirror
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-data.yml --ref main

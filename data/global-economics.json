@@ -1,0 +1,359 @@
+{
+  "updated_at": "2026-12-07T13:41:26Z",
+  "schema_version": 1,
+  "kpis": {
+    "rbi_repo": {
+      "label": "RBI policy repo rate",
+      "value": 6,
+      "unit": "%",
+      "date": "2026-12-04",
+      "frequency": "daily",
+      "source": "Reserve Bank of India",
+      "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "status": "ok",
+      "delta": null,
+      "delta_date": null,
+      "note": "Latest RBI MPC decision date, not the date the feed was fetched."
+    },
+    "india_cpi": {
+      "label": "India CPI inflation (YoY)",
+      "value": 6.09,
+      "unit": "%",
+      "date": "2026-10",
+      "frequency": "monthly",
+      "source": "MoSPI (CPI, base 2024)",
+      "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+      "status": "ok",
+      "delta": 0.55,
+      "delta_date": "2026-09"
+    },
+    "india_gdp": {
+      "label": "India real GDP growth (YoY)",
+      "value": 7.9,
+      "unit": "%",
+      "date": "2026-09-30",
+      "frequency": "quarterly",
+      "source": "MoSPI (real GDP, base 2022–23)",
+      "source_url": "https://api.mospi.gov.in/api/nas/getNASData",
+      "status": "ok",
+      "delta": 0.1,
+      "delta_date": "2026-06-30",
+      "period": "Q2 FY 2026-27"
+    },
+    "us_fed_rate": {
+      "label": "US effective federal funds rate",
+      "value": 3.89,
+      "unit": "%",
+      "date": "2026-12-03",
+      "frequency": "daily",
+      "source": "Federal Reserve Bank of New York via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DFF",
+      "status": "ok",
+      "delta": 0,
+      "delta_date": "2026-12-02"
+    },
+    "us_10y_yield": {
+      "label": "US 10-year Treasury constant maturity yield",
+      "value": 5.08,
+      "unit": "%",
+      "date": "2026-12-03",
+      "frequency": "daily",
+      "source": "Federal Reserve Board via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "status": "ok",
+      "delta": 0.01,
+      "delta_date": "2026-12-02"
+    },
+    "in_10y_yield": {
+      "label": "India 10-year benchmark G-Sec yield",
+      "value": 7.3019,
+      "unit": "%",
+      "date": "2026-12-04",
+      "frequency": "daily",
+      "source": "RBI Market Trends",
+      "source_url": "https://www.rbi.org.in/home.aspx",
+      "status": "ok",
+      "delta": null,
+      "delta_date": null,
+      "instrument": "6.94% GS 2036",
+      "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
+    },
+    "usd_inr": {
+      "label": "USD/INR (reference series)",
+      "value": 92.91,
+      "unit": "INR per USD",
+      "date": "2026-11-23",
+      "frequency": "daily",
+      "source": "Federal Reserve Board via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DEXINUS",
+      "status": "stale",
+      "delta": 0.24,
+      "delta_date": "2026-11-20"
+    }
+  },
+  "comparison": [
+    {
+      "iso3": "IND",
+      "country": "India",
+      "policy_rate": {
+        "label": "RBI policy repo rate",
+        "value": 6,
+        "unit": "%",
+        "date": "2026-12-04",
+        "frequency": "daily",
+        "source": "Reserve Bank of India",
+        "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "status": "ok",
+        "delta": null,
+        "delta_date": null,
+        "note": "Latest RBI MPC decision date, not the date the feed was fetched."
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 7.5667,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": 0.4674,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 2.3988,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": -2.5542,
+        "delta_date": "2024"
+      }
+    },
+    {
+      "iso3": "USA",
+      "country": "United States",
+      "policy_rate": {
+        "label": "Federal funds target (BIS series)",
+        "value": 3.875,
+        "unit": "%",
+        "date": "2026-11-30",
+        "frequency": "daily",
+        "source": "Bank for International Settlements",
+        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.US",
+        "status": "ok",
+        "delta": 0,
+        "delta_date": "2026-11-26"
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 2.1614,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": -0.6318,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 2.9495,
+        "unit": "%",
+        "date": "2024",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": -1.1668,
+        "delta_date": "2023"
+      }
+    },
+    {
+      "iso3": "CHN",
+      "country": "China",
+      "policy_rate": {
+        "label": "1-year loan prime rate",
+        "value": 3,
+        "unit": "%",
+        "date": "2026-12-01",
+        "frequency": "daily",
+        "source": "Bank for International Settlements",
+        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CN",
+        "status": "ok",
+        "delta": 0,
+        "delta_date": "2026-11-30"
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 4.9599,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": 0.0016,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 0.0596,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": -0.1586,
+        "delta_date": "2024"
+      }
+    },
+    {
+      "iso3": "DEU",
+      "country": "Germany (euro-area policy rate)",
+      "policy_rate": {
+        "label": "ECB main refinancing operations rate",
+        "value": 2.5,
+        "unit": "%",
+        "date": "2026-12-01",
+        "frequency": "daily",
+        "source": "Bank for International Settlements",
+        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.XM",
+        "status": "ok",
+        "delta": 0,
+        "delta_date": "2026-11-30"
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 0.2396,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": 0.7354,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 2.1718,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": -0.0847,
+        "delta_date": "2024"
+      }
+    },
+    {
+      "iso3": "JPN",
+      "country": "Japan",
+      "policy_rate": {
+        "label": "BoJ policy rate",
+        "value": 1.25,
+        "unit": "%",
+        "date": "2026-12-01",
+        "frequency": "daily",
+        "source": "Bank for International Settlements",
+        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.JP",
+        "status": "ok",
+        "delta": 0,
+        "delta_date": "2026-11-30"
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 1.1931,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": 1.4332,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 3.1725,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": 0.434,
+        "delta_date": "2024"
+      }
+    },
+    {
+      "iso3": "GBR",
+      "country": "United Kingdom",
+      "policy_rate": {
+        "label": "Bank of England Bank Rate",
+        "value": 4,
+        "unit": "%",
+        "date": "2026-11-30",
+        "frequency": "daily",
+        "source": "Bank for International Settlements",
+        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.GB",
+        "status": "ok",
+        "delta": 0,
+        "delta_date": "2026-11-27"
+      },
+      "gdp_growth": {
+        "label": "Real GDP growth (annual)",
+        "value": 1.3884,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "status": "ok",
+        "delta": 0.3082,
+        "delta_date": "2024"
+      },
+      "inflation": {
+        "label": "CPI inflation (annual)",
+        "value": 3.8831,
+        "unit": "%",
+        "date": "2025",
+        "frequency": "annual",
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+        "status": "ok",
+        "delta": 0.6115,
+        "delta_date": "2024"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/home.aspx"
+    },
+    {
+      "name": "MoSPI eSankhyiki",
+      "url": "https://esankhyiki.mospi.gov.in/"
+    },
+    {
+      "name": "Bank for International Settlements",
+      "url": "https://data.bis.org/topics/CBPOL"
+    },
+    {
+      "name": "Federal Reserve Economic Data (FRED)",
+      "url": "https://fred.stlouisfed.org/"
+    },
+    {
+      "name": "World Bank World Development Indicators",
+      "url": "https://data.worldbank.org/"
+    }
+  ]
+}
