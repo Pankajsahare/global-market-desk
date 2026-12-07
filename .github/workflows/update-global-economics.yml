@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # commit_log.sh retries concurrent updates with a rebase.
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -34,7 +36,9 @@ jobs:
         id: commit
         run: |
           before="$(git rev-parse HEAD)"
-          bash scripts/commit_log.sh "chore: refresh global economics feed" data/global-economics.json public/data/global-economics.json
+          # public/data is normally ignored; stage only this intended public mirror.
+          git add --force -- public/data/global-economics.json
+          bash scripts/commit_log.sh "chore: refresh global economics feed" data/global-economics.json
           if [ "$(git rev-parse HEAD)" != "$before" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
