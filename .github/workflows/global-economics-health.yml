@@ -1,0 +1,49 @@
+name: Global Economics Feed Health
+
+on:
+  schedule:
+    - cron: "15 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/global-economics-health.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify published JSON mirrors
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from urllib.request import urlopen
+          base = "https://raw.githubusercontent.com/Pankajsahare/global-market-desk/main/"
+          required = {"rbi_repo", "india_cpi", "india_gdp", "us_fed_rate", "us_10y_yield", "in_10y_yield", "usd_inr"}
+          def load(path):
+              with urlopen(base + path, timeout=30) as response:
+                  data = json.loads(response.read(1_000_001))
+              if data.get("schema_version") != 1 or not required <= set(data["kpis"]):
+                  raise ValueError("Unexpected schema or missing KPI")
+              if not isinstance(data.get("comparison"), list):
+                  raise ValueError("Invalid comparison")
+              stamp = datetime.fromisoformat(data["updated_at"].replace("Z", "+00:00"))
+              age = (datetime.now(timezone.utc) - stamp).total_seconds()
+              if not -300 <= age <= 10 * 86400:
+                  raise ValueError("Feed timestamp stale or invalid")
+              return data
+          try:
+              primary = load("data/global-economics.json")
+              mirror = load("public/data/global-economics.json")
+              if primary != mirror:
+                  raise ValueError("Mirrors differ")
+              print("PASS: schema, freshness and mirror consistency")
+          except (OSError, ValueError, KeyError, TypeError) as exc:
+              print("FAIL: feed unavailable, invalid, stale or inconsistent")
+              raise SystemExit(1) from None
+          PY
