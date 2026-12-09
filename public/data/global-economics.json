@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T13:34:52Z",
+  "updated_at": "2026-12-09T15:18:03Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -44,51 +44,51 @@
       "label": "US effective federal funds rate",
       "value": 3.89,
       "unit": "%",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "frequency": "daily",
       "source": "Federal Reserve Bank of New York via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DFF",
       "status": "ok",
       "delta": 0.0,
-      "delta_date": "2026-12-03"
+      "delta_date": "2026-12-06"
     },
     "us_10y_yield": {
       "label": "US 10-year Treasury constant maturity yield",
       "value": 5.01,
       "unit": "%",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "status": "ok",
-      "delta": -0.07,
-      "delta_date": "2026-12-03"
+      "delta": 0.0,
+      "delta_date": "2026-12-04"
     },
     "in_10y_yield": {
       "label": "India 10-year benchmark G-Sec yield",
-      "value": 7.2792,
+      "value": 7.2787,
       "unit": "%",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "status": "ok",
-      "delta": -0.0227,
-      "delta_date": "2026-12-04",
+      "delta": -0.0005,
+      "delta_date": "2026-12-07",
       "instrument": "6.94% GS 2036",
       "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
     },
     "usd_inr": {
       "label": "USD/INR (reference series)",
-      "value": 92.91,
+      "value": 92.97,
       "unit": "INR per USD",
-      "date": "2026-11-23",
+      "date": "2026-12-04",
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DEXINUS",
-      "status": "stale",
-      "delta": 0.24,
-      "delta_date": "2026-11-20"
+      "status": "ok",
+      "delta": 0.1,
+      "delta_date": "2026-12-03"
     }
   },
   "comparison": [
