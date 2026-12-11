@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T17:08:43Z",
+  "updated_at": "2026-12-11T18:33:29Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -44,37 +44,37 @@
       "label": "US effective federal funds rate",
       "value": 3.89,
       "unit": "%",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "frequency": "daily",
       "source": "Federal Reserve Bank of New York via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DFF",
       "status": "ok",
       "delta": 0.0,
-      "delta_date": "2026-12-07"
+      "delta_date": "2026-12-08"
     },
     "us_10y_yield": {
       "label": "US 10-year Treasury constant maturity yield",
-      "value": 5.01,
+      "value": 4.92,
       "unit": "%",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "status": "ok",
-      "delta": 0.0,
-      "delta_date": "2026-12-07"
+      "delta": -0.09,
+      "delta_date": "2026-12-08"
     },
     "in_10y_yield": {
       "label": "India 10-year benchmark G-Sec yield",
       "value": 7.2519,
       "unit": "%",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "status": "ok",
-      "delta": -0.0268,
-      "delta_date": "2026-12-08",
+      "delta": 0.0,
+      "delta_date": "2026-12-09",
       "instrument": "6.94% GS 2036",
       "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
     },
