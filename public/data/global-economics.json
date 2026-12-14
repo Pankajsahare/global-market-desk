@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:11:59Z",
+  "updated_at": "2026-12-14T17:53:12Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -17,15 +17,15 @@
     },
     "india_cpi": {
       "label": "India CPI inflation (YoY)",
-      "value": 6.09,
+      "value": 6.17,
       "unit": "%",
-      "date": "2026-10",
+      "date": "2026-11",
       "frequency": "monthly",
       "source": "MoSPI (CPI, base 2024)",
       "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
       "status": "ok",
-      "delta": 0.55,
-      "delta_date": "2026-09"
+      "delta": 0.08,
+      "delta_date": "2026-10"
     },
     "india_gdp": {
       "label": "India real GDP growth (YoY)",
@@ -66,15 +66,15 @@
     },
     "in_10y_yield": {
       "label": "India 10-year benchmark G-Sec yield",
-      "value": 7.2519,
+      "value": 7.2234,
       "unit": "%",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "status": "ok",
-      "delta": 0.0,
-      "delta_date": "2026-12-09",
+      "delta": -0.0285,
+      "delta_date": "2026-12-10",
       "instrument": "6.94% GS 2036",
       "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
     },
@@ -138,15 +138,15 @@
       "country": "United States",
       "policy_rate": {
         "label": "Federal funds target (BIS series)",
-        "value": 3.875,
+        "value": 4.125,
         "unit": "%",
-        "date": "2026-12-08",
+        "date": "2026-12-10",
         "frequency": "daily",
         "source": "Bank for International Settlements",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.US",
         "status": "ok",
-        "delta": 0.0,
-        "delta_date": "2026-12-07"
+        "delta": 0.25,
+        "delta_date": "2026-12-09"
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
@@ -180,13 +180,13 @@
         "label": "1-year loan prime rate",
         "value": 3.0,
         "unit": "%",
-        "date": "2026-12-08",
+        "date": "2026-12-10",
         "frequency": "daily",
         "source": "Bank for International Settlements",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CN",
         "status": "ok",
         "delta": 0.0,
-        "delta_date": "2026-12-07"
+        "delta_date": "2026-12-09"
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
@@ -220,13 +220,13 @@
         "label": "ECB main refinancing operations rate",
         "value": 2.5,
         "unit": "%",
-        "date": "2026-12-08",
+        "date": "2026-12-10",
         "frequency": "daily",
         "source": "Bank for International Settlements",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.XM",
         "status": "ok",
         "delta": 0.0,
-        "delta_date": "2026-12-07"
+        "delta_date": "2026-12-09"
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
@@ -260,13 +260,13 @@
         "label": "BoJ policy rate",
         "value": 1.25,
         "unit": "%",
-        "date": "2026-12-08",
+        "date": "2026-12-10",
         "frequency": "daily",
         "source": "Bank for International Settlements",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.JP",
         "status": "ok",
         "delta": 0.0,
-        "delta_date": "2026-12-07"
+        "delta_date": "2026-12-09"
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
@@ -300,13 +300,13 @@
         "label": "Bank of England Bank Rate",
         "value": 4.0,
         "unit": "%",
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "frequency": "daily",
         "source": "Bank for International Settlements",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.GB",
         "status": "ok",
         "delta": 0.0,
-        "delta_date": "2026-12-04"
+        "delta_date": "2026-12-08"
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
