@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:59:26Z",
+  "updated_at": "2026-12-16T13:39:52Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -66,15 +66,15 @@
     },
     "in_10y_yield": {
       "label": "India 10-year benchmark G-Sec yield",
-      "value": 7.2102,
+      "value": 7.1882,
       "unit": "%",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "status": "ok",
-      "delta": -0.0132,
-      "delta_date": "2026-12-11",
+      "delta": -0.022,
+      "delta_date": "2026-12-14",
       "instrument": "6.94% GS 2036",
       "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
     },
@@ -116,7 +116,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.4674,
         "delta_date": "2024"
       },
@@ -128,7 +128,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -2.5542,
         "delta_date": "2024"
       }
@@ -156,7 +156,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.6318,
         "delta_date": "2024"
       },
@@ -168,7 +168,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -1.1668,
         "delta_date": "2023"
       }
@@ -196,7 +196,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.0016,
         "delta_date": "2024"
       },
@@ -208,7 +208,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.1586,
         "delta_date": "2024"
       }
@@ -236,7 +236,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.7354,
         "delta_date": "2024"
       },
@@ -248,7 +248,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.0847,
         "delta_date": "2024"
       }
@@ -276,7 +276,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 1.4332,
         "delta_date": "2024"
       },
@@ -288,7 +288,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.434,
         "delta_date": "2024"
       }
@@ -316,7 +316,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.3082,
         "delta_date": "2024"
       },
@@ -328,7 +328,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.6115,
         "delta_date": "2024"
       }
