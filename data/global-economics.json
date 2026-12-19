@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T08:38:44Z",
+  "updated_at": "2026-12-19T08:21:20Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -48,7 +48,7 @@
       "frequency": "daily",
       "source": "Federal Reserve Bank of New York via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DFF",
-      "status": "ok",
+      "status": "stale",
       "delta": 0.0,
       "delta_date": "2026-12-15"
     },
@@ -60,7 +60,7 @@
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
-      "status": "ok",
+      "status": "stale",
       "delta": 0.06,
       "delta_date": "2026-12-15"
     },
@@ -86,7 +86,7 @@
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DEXINUS",
-      "status": "ok",
+      "status": "stale",
       "delta": -0.34,
       "delta_date": "2026-12-10"
     }
@@ -110,14 +110,14 @@
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
-        "value": 7.5667,
+        "value": 7.8188,
         "unit": "%",
         "date": "2025",
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
-        "delta": 0.4674,
+        "status": "ok",
+        "delta": 0.625,
         "delta_date": "2024"
       },
       "inflation": {
@@ -128,7 +128,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -2.5542,
         "delta_date": "2024"
       }
@@ -156,7 +156,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.6318,
         "delta_date": "2024"
       },
@@ -168,7 +168,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -1.1668,
         "delta_date": "2023"
       }
@@ -196,7 +196,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.0016,
         "delta_date": "2024"
       },
@@ -208,7 +208,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.1586,
         "delta_date": "2024"
       }
@@ -230,14 +230,14 @@
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
-        "value": 0.2396,
+        "value": 0.2289,
         "unit": "%",
         "date": "2025",
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
-        "delta": 0.7354,
+        "status": "ok",
+        "delta": 0.2289,
         "delta_date": "2024"
       },
       "inflation": {
@@ -248,7 +248,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": -0.0847,
         "delta_date": "2024"
       }
@@ -276,7 +276,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 1.4332,
         "delta_date": "2024"
       },
@@ -288,7 +288,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.434,
         "delta_date": "2024"
       }
@@ -310,14 +310,14 @@
       },
       "gdp_growth": {
         "label": "Real GDP growth (annual)",
-        "value": 1.3884,
+        "value": 1.3147,
         "unit": "%",
         "date": "2025",
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-        "status": "stale",
-        "delta": 0.3082,
+        "status": "ok",
+        "delta": 0.2723,
         "delta_date": "2024"
       },
       "inflation": {
@@ -328,7 +328,7 @@
         "frequency": "annual",
         "source": "World Bank World Development Indicators",
         "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-        "status": "stale",
+        "status": "ok",
         "delta": 0.6115,
         "delta_date": "2024"
       }
