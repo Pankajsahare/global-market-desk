@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:21:20Z",
+  "updated_at": "2026-12-21T09:26:59Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -72,7 +72,7 @@
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
-      "status": "ok",
+      "status": "stale",
       "delta": 0.0309,
       "delta_date": "2026-12-16",
       "instrument": "6.94% GS 2036",
