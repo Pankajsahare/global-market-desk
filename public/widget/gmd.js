@@ -368,9 +368,9 @@
     if (weekend) {
       text = 'Markets closed for the weekend — showing last close (' + prettyDate(latest) + ').';
     } else if (latest < today && hourIst >= 10) {
-      text = 'Most markets are closed today — showing last close (' + prettyDate(latest) + ').';
+      text = 'No newer global quotes received — last observation (' + prettyDate(latest) + ').';
     } else if (nifty && nifty.asof < today && hourIst >= 10) {
-      text = 'Indian markets are closed today — Indian values show the last close (' + prettyDate(nifty.asof) + ').';
+      text = 'Latest Indian quote (' + prettyDate(nifty.asof) + '). Check the exchange calendar for holidays.';
     }
     if (text) { $('gmd-closed').textContent = text; $('gmd-closed').hidden = false; }
   }
@@ -688,7 +688,7 @@
     $('gmd-macro-note').textContent = 'Sources: RBI (repo rate, Weekly Statistical Supplement, G-Sec market trends) and MoSPI (CPI base 2024, GDP base 2022-23). ' +
       'Checked daily; each figure shows its own reference period.' +
       (m.cpi && m.cpi.base_2012_until ? ' CPI up to ' + periodText(m.cpi.base_2012_until) + ' is from the older base-2012 series.' : '') +
-      (m.fd ? ' Real FD return = ' + (m.fd.label || 'bank FD') + ' rate minus latest CPI inflation, before tax; illustrative only.' : '') +
+      (m.fd ? ' FD rate as of ' + (m.fd.as_of || 'date unavailable') + '. Real FD return = ' + (m.fd.label || 'bank FD') + ' rate minus latest CPI inflation, before tax; illustrative only.' : '') +
       (anyStale ? ' * Latest update failed; previous value shown.' : '');
     $('gmd-macro').hidden = false;
     if (MODE === 'public') setupCalc(m);
@@ -779,7 +779,7 @@
     const nav=el('nav','gm-nav');nav.setAttribute('aria-label','Market sections');
     const links=(box,items)=>items.forEach(([label,url])=>{let a=el('a','',label);a.href=url;box.append(a)});
     links(nav,[['Overview','#gmd-summary-card'],['Weekly','#gm-week'],['Heatmap','#gm-map'],['Markets','#gm-board'],['Sectors','#gm-sectors'],['Economy','#gmd-macro'],['FD calculator','#gmd-calc'],['Calendar','#gm-events']]);
-    summary.before(nav);
+    summary.before(nav);nav.addEventListener('click',e=>{if(e.target.hash==='#gm-week')week.open=true});
     const related=el('div','gm-links');
     links(related,[['Economies','/global-economics-dashboard/'],['Indices','/indices/'],['Stocks','/stocks/'],['Bonds','/bond-dashboard/'],['Regular Growth funds','/fund-decision-dashboard/'],['Book an appointment','/appointment/'],['Share on WhatsApp','https://wa.me/?text='+encodeURIComponent('Global Markets | Sahare Wealth '+location.origin+'/global-market/')]]);
     cal.after(related);
@@ -806,11 +806,17 @@
     }
     function session(r){
       if(r.stale)return 'Older quote';
+      const us=['^GSPC','^DJI','^IXIC','^NDX'].includes(r.symbol),ind=r.place==='India';
+      if(us||ind){
+        const d=new Intl.DateTimeFormat('sv-SE',{timeZone:us?'America/New_York':'Asia/Kolkata'}).format(new Date());
+        const days=us?'2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24':'2026-01-26 2026-03-03 2026-03-26 2026-03-31 2026-04-03 2026-04-14 2026-05-01 2026-05-28 2026-06-26 2026-09-14 2026-10-02 2026-10-20 2026-11-10 2026-11-24 2026-12-25';
+        if(days.split(' ').includes(d))return 'Holiday';
+      }
       const reg=r.sessions?.regular,pre=r.sessions?.pre,t=Date.now()/1000;
       if(!reg)return '—';
       if(t>=reg[0]&&t<reg[1])return 'In session';
       if(pre&&t>=pre[0]&&t<pre[1])return 'Pre-market';
-      return t<reg[1]+86400?'Closed':'—';
+      return t>=reg[0]-86400&&t<reg[1]+86400?'Closed':'—';
     }
     function draw(){
       const q=input.value.trim().toLowerCase();
@@ -825,7 +831,7 @@
         tr.insertCell().textContent=fmt(r.last,r.bucket==='Yields'?3:2)+(r.bucket==='Yields'?'%':'');
         for(const k of ['r1d','r1w','r1m','r1y','ytd']){const c=tr.insertCell();c.textContent=pctText(r[k]);c.className=r[k]>0?'gm-gain':r[k]<0?'gm-loss':''}
         tr.insertCell().textContent=r.asof||'—';const cell=tr.insertCell();cell.textContent=session(r);
-        if(r.sessions?.regular)cell.append(el('small','',r.sessions.regular.map(t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})).join('–')));
+        if(r.sessions?.regular&&!["Holiday","—","Older quote"].includes(cell.textContent))cell.append(el('small','',r.sessions.regular.map(t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})).join('–')));
       }
     }
     const routes=JSON.parse(root.dataset.routes||'{}');
@@ -855,11 +861,15 @@
     root.innerHTML = MARKUP;
 
     applyMode();
-    $('gmd-print').addEventListener('click', function () { window.print(); });
+    $('gmd-print').addEventListener('click', function () {
+      const weekly=root.querySelector('.gm-week');if(weekly&&!weekly.open){weekly.open=true;window.addEventListener('afterprint',()=>weekly.open=false,{once:true})}
+      window.print();
+    });
     if (MODE === 'private') { renderRules(); loadCalendar(); loadTrack(); }
     loadMacro();
 
     const desk=MODE==='public'?publicDesk(root):null;
+    if(desk)root.dataset.gmVersion='5.2';
     let busy=false,loaded=false,lastTry=0;
     function refresh(){
     if(busy)return;

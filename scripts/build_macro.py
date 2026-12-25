@@ -392,6 +392,24 @@ def main() -> int:
     out_path = Path(args.out)
     previous = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
     now = datetime.now(timezone.utc)
+    # आधीचा पडताळलेला दर राखा. RBI चा नवा निर्णय ताजा असेल तेव्हाच स्वीकारा.
+    repo = config["repo_rate"]
+    old = previous.get("repo") or {}
+    if old.get("as_of", "") > repo["as_of"]:
+        repo = config["repo_rate"] = dict(old)
+    try:
+        path = Path(__file__).resolve().parents[1] / "data" / "global-economics.json"
+        source = json.loads(path.read_text(encoding="utf-8"))["kpis"]["rbi_repo"]
+        day = datetime.strptime(source["date"], "%Y-%m-%d").date()
+        if (source.get("status") == "ok" and source.get("unit") == "%"
+                and str(source.get("source_url", "")).startswith("https://www.rbi.org.in/")
+                and repo["as_of"] < day.isoformat() <= now.date().isoformat()
+                and (now.date() - day).days <= 100):
+            value = _check("repo", _num(source["value"]))
+            repo.update(value=value, as_of=day.isoformat())
+            repo["history"] = [*repo.get("history", []), [day.isoformat(), value]]
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        print("RBI feed unavailable; keeping last verified observation", file=sys.stderr)
     snapshot, failed = build(http_get, config, previous, now)
     if len(failed) == 4:
         print("ERROR: all macro sources failed; keeping previous file", file=sys.stderr)

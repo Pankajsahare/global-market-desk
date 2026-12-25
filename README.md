@@ -1,6 +1,6 @@
 # Global Market Desk
 
-advisor4u.in साठी जागतिक बाजाराचा delayed डेटा feed. GitHub Actions दर 15 मिनिटांनी (सोम–शुक्र) डेटा बनवतो आणि GitHub Pages वर publish करतो.
+advisor4u.in साठी जागतिक बाजाराचा delayed डेटा feed. सर्व्हर साधारण दर 20 मिनिटांनी GitHub Actions चालवतो. पर्यायी वेळापत्रक सोम–शुक्र दर 2 तासांनी डेटा बनवते आणि GitHub Pages वर publish करतो.
 
 **Data URL:** https://pankajsahare.github.io/global-market-desk/data/market.json
 
@@ -63,7 +63,7 @@ Message न पाठवता preview: `python scripts/morning_brief.py --file 
 
 ## India Macro Snapshot
 
-- **Repo rate बदलणे (प्रत्येक RBI MPC नंतर):** GitHub → `config/macro.json` → ✏️ → `value`, `as_of` (YYYY-MM-DD) बदला आणि `history` मध्ये `["तारीख", दर]` जोडा → Commit. दर न बदलल्यास फक्त `as_of`. `mpc_decisions` यादी पुढच्या वर्षासाठी RBI calendar प्रमाणे वाढवा. Push झाल्यावर `macro.yml` आपोआप चालतो आणि site update होते.
+- **Repo rate पडताळणी:** नवीन वैध RBI नोंद data/global-economics.json मधून वापरली जाते. पर्यायी नोंद बदलण्यासाठी GitHub → `config/macro.json` → ✏️ → `value`, `as_of` (YYYY-MM-DD) बदला आणि `history` मध्ये `["तारीख", दर]` जोडा → Commit. दर न बदलल्यास फक्त `as_of`. `mpc_decisions` यादी पुढच्या वर्षासाठी RBI calendar प्रमाणे वाढवा. Push झाल्यावर `macro.yml` आपोआप चालतो आणि site update होते.
 - **FD दर बदलणे (S2, Real FD Return कार्ड):** `config/macro.json` → `fd_rate.value` / `as_of` (SBI च्या साइटवर दर बदलल्यावर). `fd_rate` काढल्यास कार्ड दिसत नाही.
 - CPI chart: 2026 पासून base 2024; त्याआधीचे महिने base 2012 series मधून (S1) — note मध्ये लिहिलेलं असतं.
 - एखादा source बंद असल्यास त्याचा मागचा आकडा `*` सह दिसतो; तिन्ही बंद असल्यास Telegram alert आणि site वर जुनी file.
@@ -72,3 +72,7 @@ Message न पाठवता preview: `python scripts/morning_brief.py --file 
 - **Data-अलार्म (S4):** CPI 50, GDP 165, forex 16, G-Sec 7 दिवसांपेक्षा जुना → आठवड्याला Telegram alert.
 - **SEO (S1):** `wordpress/shortcode-snippet.php` मध्ये macro वाक्यं + meta description — snippet पुन्हा paste करावा लागतो.
 - Widget card "What Moved" खाली आहे; `public/widget/gmd.js` मधील `renderMacro`.
+
+## S5 सार्वजनिक पान
+
+पान दिसत असताना 5 मिनिटांनी डेटा तपासला जातो. सत्राच्या वेळा पुरवठादाराच्या आहेत. भारताच्या 2026 च्या सुट्ट्या आणि अमेरिकेच्या डिसेंबर 2026 ते 2027 च्या सुट्ट्या widget मध्ये आहेत. पुढील वर्षाची यादी अधिकृत एक्सचेंजवरून पडताळून बदलावी. FD दरासोबत दिनांक दाखवला जातो. संदर्भ https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116 आणि https://www.nyse.com/markets/hours-calendars
