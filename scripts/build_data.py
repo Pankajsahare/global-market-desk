@@ -98,7 +98,13 @@ def pct_change(current: float, base: Optional[float]) -> Optional[float]:
 def build_item(cfg: dict[str, Any], result: dict[str, Any]) -> Optional[dict[str, Any]]:
     """Config entry + Yahoo result → dashboard item. डेटा अपुरा असल्यास None."""
     market_time = (result.get("meta") or {}).get("regularMarketTime")
-    return item_from_series(cfg, parse_series(result), market_time)
+    item = item_from_series(cfg, parse_series(result), market_time)
+    periods = (result.get("meta") or {}).get("currentTradingPeriod") or {}
+    if item and isinstance(periods, dict):
+        item["sessions"] = {k: [v["start"], v["end"]] for k, v in periods.items()
+                            if k in ("regular", "pre") and isinstance(v, dict)
+                            and all(isinstance(v.get(x), int) for x in ("start", "end"))}
+    return item
 
 
 def item_from_series(cfg: dict[str, Any], series: Series, market_time: Any = None) -> Optional[dict[str, Any]]:
@@ -124,6 +130,9 @@ def item_from_series(cfg: dict[str, Any], series: Series, market_time: Any = Non
     week_base = close_on_or_before(series, last_date - timedelta(days=7))
     item["d1w"] = round(last - week_base, decimals) if week_base is not None else None
 
+    base = close_on_or_before(series, date(last_date.year - 1, 12, 31))
+    item["ytd"] = pct_change(last, base)
+    item["trend"] = [[day, round(value, decimals)] for day, value in series[-64:]]
     item["asof"] = last_day
     item["marketTime"] = (
         datetime.fromtimestamp(int(market_time), tz=timezone.utc).isoformat()

@@ -763,12 +763,95 @@
   }
 
   // ---------- start ----------
+  function publicDesk(root) {
+    const card=id=>$(id).closest('.gmd__card');
+    const summary=$('gmd-summary-card'), heat=card('gmd-heatmap'), sectors=card('gmd-sectors');
+    const area=el('section','gmd__card');area.id='gm-board';
+    heat.after(area);
+    const week=el('details','gmd__card gm-week'); week.id='gm-week';
+    week.append(el('summary','','Weekly market recap'),el('ul'));
+    summary.after(week);
+    const cal=card('gmd-calendar');cal.hidden=false;cal.id='gm-events';
+    const show=el('button','gm-action','Load economic calendar');show.type='button';
+    cal.prepend(show);show.onclick=()=>{loadCalendar();show.remove()};
+    sectors.after($('gmd-macro'),$('gmd-calc'),cal);
+    heat.id='gm-map';sectors.id='gm-sectors';
+    const nav=el('nav','gm-nav');nav.setAttribute('aria-label','Market sections');
+    const links=(box,items)=>items.forEach(([label,url])=>{let a=el('a','',label);a.href=url;box.append(a)});
+    links(nav,[['Overview','#gmd-summary-card'],['Weekly','#gm-week'],['Heatmap','#gm-map'],['Markets','#gm-board'],['Sectors','#gm-sectors'],['Economy','#gmd-macro'],['FD calculator','#gmd-calc'],['Calendar','#gm-events']]);
+    summary.before(nav);
+    const related=el('div','gm-links');
+    links(related,[['Economies','/global-economics-dashboard/'],['Indices','/indices/'],['Stocks','/stocks/'],['Bonds','/bond-dashboard/'],['Regular Growth funds','/fund-decision-dashboard/'],['Book an appointment','/appointment/'],['Share on WhatsApp','https://wa.me/?text='+encodeURIComponent('Global Markets | Sahare Wealth '+location.origin+'/global-market/')]]);
+    cal.after(related);
+    const spacer=el('div');root.before(spacer);
+    let frame=0,pad=0;
+    function fit(){frame=0;const y=Math.max(0,document.querySelector('#swh')?.getBoundingClientRect().bottom||0);
+      root.style.setProperty('--gm-top',Math.ceil(y)+'px');
+      if(scrollY<2){const shift=y+16-root.getBoundingClientRect().top;
+        if(Math.abs(shift)>.6){pad=Math.min(420,Math.max(-180,pad+Math.round(shift)));spacer.style.height=Math.max(pad,0)+'px';spacer.style.marginBottom=Math.min(0,pad)+'px'}}
+    }
+    function queue(){if(!frame)frame=requestAnimationFrame(fit)}
+    ['resize','load','scroll','pageshow'].forEach(k=>addEventListener(k,queue,{passive:true}));
+    document.addEventListener('transitionend',queue);fit();
+    const bar=document.querySelector('#swh');if(bar&&window.ResizeObserver)new ResizeObserver(queue).observe(bar);
+    area.innerHTML='<h3>Market performance</h3><div class="gm-tools"><input type="search" aria-label="Search markets" placeholder="Search market or country"><select aria-label="Market group"></select><select aria-label="Country"></select></div><p role="status"></p><div class="gm-scroll"><table><thead><tr></tr></thead><tbody></tbody></table></div><small>Delayed quotes · Session estimates use provider hours. Times are IST. Yield changes are relative, not basis points. — means unavailable.</small>';
+    const input=area.querySelector('input'),[group,country]=area.querySelectorAll('select'),body=area.querySelector('tbody');
+    const countries={'^NSEI':'India','^BSESN':'India','^GSPC':'US','^IXIC':'US','^NDX':'US','^DJI':'US','^FTSE':'UK','^GDAXI':'Germany','^FCHI':'France','^N225':'Japan','^HSI':'Hong Kong','000001.SS':'China','^KS11':'South Korea','^TNX':'US','^TYX':'US','^VIX':'US','^INDIAVIX':'India'};
+    const classes={'GC=F':'Commodities','BZ=F':'Commodities','INR=X':'Currencies','DX-Y.NYB':'Currencies','^TNX':'Yields'};
+    let rows=[],key='',dir=1;
+    function options(select,label,values){
+      const prev=select.value;select.replaceChildren(new Option(label,''));
+      [...new Set(values.filter(Boolean))].sort().forEach(x=>select.add(new Option(x,x)));
+      select.value=prev;if(select.selectedIndex<0)select.selectedIndex=0;
+    }
+    function session(r){
+      if(r.stale)return 'Older quote';
+      const reg=r.sessions?.regular,pre=r.sessions?.pre,t=Date.now()/1000;
+      if(!reg)return '—';
+      if(t>=reg[0]&&t<reg[1])return 'In session';
+      if(pre&&t>=pre[0]&&t<pre[1])return 'Pre-market';
+      return t<reg[1]+86400?'Closed':'—';
+    }
+    function draw(){
+      const q=input.value.trim().toLowerCase();
+      const data=rows.filter(r=>(!group.value||r.bucket===group.value)&&(!country.value||r.place===country.value)&&[r.name,r.place,r.symbol].join(' ').toLowerCase().includes(q));
+      if(key)data.sort((a,b)=>a[key]==null?(b[key]==null?0:1):b[key]==null?-1:dir*(typeof a[key]==='number'?a[key]-b[key]:String(a[key]).localeCompare(b[key])));
+      body.replaceChildren();
+      area.querySelector('p').textContent=data.length+' instruments · '+data.filter(r=>r.stale).length+' marked stale';
+      for(const r of data){
+        const tr=body.insertRow(),td=tr.insertCell(),path=root.dataset.routes?routes[r.symbol]:null;
+        if(path)links(td,[[r.name,path]]);else td.textContent=r.name;
+        td.append(el('small','',r.place||r.bucket));
+        tr.insertCell().textContent=fmt(r.last,r.bucket==='Yields'?3:2)+(r.bucket==='Yields'?'%':'');
+        for(const k of ['r1d','r1w','r1m','r1y','ytd']){const c=tr.insertCell();c.textContent=pctText(r[k]);c.className=r[k]>0?'gm-gain':r[k]<0?'gm-loss':''}
+        tr.insertCell().textContent=r.asof||'—';const cell=tr.insertCell();cell.textContent=session(r);
+        if(r.sessions?.regular)cell.append(el('small','',r.sessions.regular.map(t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})).join('–')));
+      }
+    }
+    const routes=JSON.parse(root.dataset.routes||'{}');
+    for(const [k,title] of Object.entries({name:'Market',last:'Value',r1d:'1D',r1w:'1W',r1m:'1M',r1y:'1Y',ytd:'YTD',asof:'Quote date',status:'Session'})){
+      const th=el('th');area.querySelector('tr').append(th);
+      if(k==='status'){th.textContent=title;continue}
+      const btn=el('button','',title+' ↕');btn.type='button';th.append(btn);
+      btn.onclick=()=>{dir=key===k?-dir:k==='name'?1:-1;key=k;area.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir>0?'ascending':'descending');draw()};
+    }
+    input.oninput=group.onchange=country.onchange=draw;
+    root.addEventListener('click',e=>{const node=e.target.closest('.gm-nav a,.gm-links a,#gm-board a,#gmd-print');if(node&&!node.href?.includes('wa.me')&&!node.href?.includes('/appointment/'))window.dataLayer?.push?.({event:'market_navigation',market_label:node.textContent.trim()})});
+    return data=>{
+      rows=Object.entries(data.groups).flatMap(([g,list])=>list.map(r=>({...r,bucket:classes[r.symbol]||r.region||g,place:countries[r.symbol]||(['funds','sectors'].includes(g)?'India':'')})));
+      options(group,'All groups',rows.map(r=>r.bucket));options(country,'All countries',rows.map(r=>r.place));draw();
+      let lines=data.weeklySummary;week.hidden=!Array.isArray(lines)||!lines.length;
+      if(!week.hidden)week.lastChild.replaceChildren(...lines.map(s=>el('li','',s)));
+      queue();
+    };
+  }
   function start() {
     var root = document.getElementById('gmd-root');
     if (!root || root.getAttribute('data-gmd-ready')) return;
     root.setAttribute('data-gmd-ready', '1');      // दोनदा render टाळा
     MODE = root.getAttribute('data-mode') === 'private' ? 'private' : 'public';
     root.classList.add('gmd');
+    const fallback=root.innerHTML;
     root.innerHTML = MARKUP;
 
     applyMode();
@@ -776,9 +859,15 @@
     if (MODE === 'private') { renderRules(); loadCalendar(); loadTrack(); }
     loadMacro();
 
+    const desk=MODE==='public'?publicDesk(root):null;
+    let busy=false,loaded=false,lastTry=0;
+    function refresh(){
+    if(busy)return;
+    busy=true;lastTry=Date.now();
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
     // 5-मिनिटांचा cache-buster — CDN cache मधला खूप जुना डेटा टाळतो
     var bucket = Math.floor(Date.now() / 300000);
-    fetch(DATA_URL + '?v=' + bucket, { credentials: 'omit' })
+    fetch(DATA_URL + '?v=' + bucket, { credentials: 'omit',signal:abort.signal })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -793,12 +882,15 @@
         var map = {};
         all.forEach(function (i) { map[i.symbol] = i; });
 
+        $('gmd-stale').hidden=true;$('gmd-closed').hidden=true;
         renderMeta(data, all);
         renderSummary(data.summary);
         renderSectors(sectors);  // private mode मध्ये फक्त print साठी
         renderHeatmap(globals);
         renderRisk(risk);
         renderFunds(funds);
+        if(desk)desk(data);
+        loaded=true;root.querySelector('.gm-fallback')?.remove();
 
         if (MODE === 'private') {
           renderCue(computeCue(map));
@@ -808,8 +900,13 @@
       })
       .catch(function (err) {
         console.error('Global Market Desk: data load failed', err);
-        showError();
-      });
+        if(!loaded){showError();if(desk&&fallback&&!root.querySelector('.gm-fallback')){const f=el('div','gm-fallback');f.innerHTML=fallback;$('gmd-updated').after(f)}}
+        else{$('gmd-stale').hidden=false;$('gmd-stale').textContent='Refresh failed. Showing the previous snapshot.'}
+      }).finally(()=>{busy=false;clearTimeout(timer)});
+    }
+    refresh();
+    if(desk){const check=()=>{if(!document.hidden&&Date.now()-lastTry>=299000)refresh()};
+      setInterval(check,300000);document.addEventListener('visibilitychange',check)}
   }
 
   if (document.readyState === 'loading') {

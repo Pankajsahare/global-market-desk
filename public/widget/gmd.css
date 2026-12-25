@@ -118,3 +118,35 @@
 .gmd__calc-stat.is-up .gmd__macro-value { color:var(--up); }
 .gmd__calc-stat.is-down .gmd__macro-value { color:var(--down); }
 @media print { #gmd-root .gmd__calc { display:none !important; } }
+
+/* S5 सार्वजनिक पान */
+#gmd-root[data-mode=public]{--bg:#edf1f6;--card:white;--line:#d7e0e9;--text:#10253d;--muted:#495e71;--up:#006845;--down:#ac2b32;--warn:#925900;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);padding:0 max(14px,calc((100vw - 1180px)/2)) 85px;border-radius:0;box-sizing:border-box;overflow:visible}
+#gmd-root[data-mode=public] .gmd__top{background:#061428;color:white;padding:24px 18px;border-top:3px solid #d9af50}
+#gmd-root[data-mode=public] #gmd-title{color:white;font-size:clamp(24px,3vw,36px)}
+#gmd-root[data-mode=public] .gmd__meta{padding:10px 18px;color:#e1eaf3;background:#10253d}
+#gmd-root[data-mode=public] .gmd__card{min-width:0}
+#gmd-root[data-mode=public] h3{font-size:19px}
+#gmd-root[data-mode=public] [id]{scroll-margin-top:calc(var(--gm-top,120px) + 72px)}
+#gmd-root .gm-nav,#gmd-root .gm-links{display:flex;gap:8px;padding:8px;background:#061428;overflow-x:auto;margin:0 0 16px}
+#gmd-root .gm-nav{position:sticky;top:var(--gm-top,120px);z-index:999}
+#gmd-root .gm-links{flex-wrap:wrap}
+#gmd-root :is(.gm-nav,.gm-links) a,#gmd-root .gm-action,#gmd-root[data-mode=public] .gmd__print{color:#fff!important;text-decoration:none;white-space:nowrap;background:#123152;padding:10px 13px;border-radius:6px;font-size:14px}
+#gmd-root :is(.gm-nav,.gm-links) a:is(:hover,:focus){background:#eec466;color:#061428!important}
+#gmd-root .gm-tools{display:flex;gap:8px;flex-wrap:wrap}
+#gmd-root .gm-tools :is(input,select){flex:1 1 155px;min-width:0;max-width:100%;padding:9px 10px;border:1px solid #a6b5c4;border-radius:6px;background:white;color:#10253d;height:44px}
+#gmd-root .gm-tools input{flex-grow:2}
+#gmd-root .gm-scroll{overflow:auto;max-height:610px}
+#gmd-root .gm-scroll table{min-width:900px;font-variant-numeric:tabular-nums}
+#gmd-root .gm-scroll th{position:sticky;top:0;background:#edf1f6;z-index:1}
+#gmd-root .gm-scroll :is(th,td):first-child{position:sticky;left:0;max-width:155px;background:white;white-space:normal}
+#gmd-root .gm-scroll th:first-child{z-index:2}
+#gmd-root .gm-scroll button{padding:7px 2px;background:transparent;color:#123152!important;font:inherit;cursor:pointer}
+#gmd-root .gm-scroll a{color:#075d56!important;text-decoration:underline}
+#gmd-root .gm-scroll small{display:block;color:#495e71}
+#gmd-root .gm-gain{color:#006845}#gmd-root .gm-loss{color:#ac2b32}
+#gmd-root .gm-week summary{font-weight:bold;cursor:pointer}
+#gmd-root[data-mode=public] .gmd__macro-tile{color:#fff}
+@media(max-width:600px){#gmd-root[data-mode=public] .gmd__card{padding:12px}#gmd-root .gm-tools input{flex-basis:100%}#gmd-root .gm-tools select{flex-basis:115px}#gmd-root .gm-scroll td:first-child{max-width:110px}}
+@media print{#gmd-root[data-mode=public]{width:100%;margin:0;padding:0;background:white}#gmd-root .gm-nav,#gmd-root .gm-links,#gmd-root .gm-tools,#gmd-root #gm-events{display:none}#gmd-root .gm-scroll{max-height:none;overflow:visible}#gmd-root .gm-scroll table{min-width:0;font-size:8pt}#gmd-root .gm-scroll :is(td,th){padding:3px;white-space:normal}#gmd-root #gm-board{break-inside:auto}#gmd-root[data-mode=public]:before{content:"SAHARE WEALTH  /  GLOBAL MARKETS     •     ARN 151469";display:block;font-weight:bold;margin-bottom:10px}}
+#gmd-root[data-mode=public] :is(.gmd__macro-tile,.gmd__calc-stat,.gmd__calc-form input,.gmd__calc-form select){background:#edf1f6;color:#10253d}
+#gmd-root[data-mode=public] :is(.gmd__signup-btn,.gmd__cta a){color:#061428!important}

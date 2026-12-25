@@ -203,6 +203,33 @@
         "indexName": "NIFTY Smallcap 250",
         "nse": "NIFTY SMALLCAP 250"
       }
+    ],
+    "extended": [
+      {
+        "symbol": "^NDX",
+        "name": "Nasdaq 100",
+        "region": "US"
+      },
+      {
+        "symbol": "SI=F",
+        "name": "Silver",
+        "region": "Commodities"
+      },
+      {
+        "symbol": "EURINR=X",
+        "name": "EUR/INR",
+        "region": "Currencies"
+      },
+      {
+        "symbol": "GBPINR=X",
+        "name": "GBP/INR",
+        "region": "Currencies"
+      },
+      {
+        "symbol": "^TYX",
+        "name": "US 30Y Yield",
+        "region": "Yields"
+      }
     ]
   }
 }
