@@ -737,10 +737,16 @@
   }
 
   function loadMacro() {
-    fetch(MACRO_URL + '?v=' + Math.floor(Date.now() / 3600000), { credentials: 'omit' })
+    fetch(MACRO_URL + '?snapshot=53-' + Math.floor(Date.now() / 900000), { credentials: 'omit',cache:'no-cache' })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(renderMacro)
-      .catch(function () { /* macro नसला तरी बाकी dashboard चालू — card लपलेलंच राहतं */ });
+      .catch(function () {
+        if(MODE==='public') {
+          const status=el('p','gmd__banner','Economic data is temporarily unavailable. ');
+          const link=el('a','','Open Global Economics');link.href='/global-economics-dashboard/';link.style.color='white';status.append(link);
+          $('gmd-macro').before(status);
+        }
+      });
   }
 
   function loadTrack() {
@@ -848,6 +854,7 @@
       options(group,'All groups',rows.map(r=>r.bucket));options(country,'All countries',rows.map(r=>r.place));draw();
       let lines=data.weeklySummary;week.hidden=!Array.isArray(lines)||!lines.length;
       if(!week.hidden)week.lastChild.replaceChildren(...lines.map(s=>el('li','',s)));
+      root.querySelectorAll('.gmd__tile').forEach(tile=>{const title=tile.querySelector('.gmd__tile-name');const row=rows.find(r=>title&&label(r)===title.textContent);if(row&&routes[row.symbol]){title.textContent='';links(title,[[label(row),routes[row.symbol]]]);title.firstChild.style.setProperty('color','inherit','important');}});
       queue();
     };
   }
@@ -869,7 +876,7 @@
     loadMacro();
 
     const desk=MODE==='public'?publicDesk(root):null;
-    if(desk)root.dataset.gmVersion='5.2';
+    if(desk)root.dataset.gmVersion='5.3';
     let busy=false,loaded=false,lastTry=0;
     function refresh(){
     if(busy)return;
