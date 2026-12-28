@@ -424,10 +424,10 @@
    "cueDir": "flat",
    "mood": 65,
    "moodLabel": "Risk-On",
-   "actualGapPct": null,
-   "actualDir": null,
-   "hit": null,
-   "status": "pending"
+   "actualGapPct": 0.002,
+   "actualDir": "flat",
+   "hit": true,
+   "status": "done"
   }
  ]
 }
