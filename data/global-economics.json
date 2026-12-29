@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:09:27Z",
+  "updated_at": "2026-12-29T09:53:33Z",
   "schema_version": 1,
   "kpis": {
     "rbi_repo": {
@@ -44,51 +44,51 @@
       "label": "US effective federal funds rate",
       "value": 4.14,
       "unit": "%",
-      "date": "2026-12-22",
+      "date": "2026-12-25",
       "frequency": "daily",
       "source": "Federal Reserve Bank of New York via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DFF",
       "status": "ok",
       "delta": 0.0,
-      "delta_date": "2026-12-21"
+      "delta_date": "2026-12-24"
     },
     "us_10y_yield": {
       "label": "US 10-year Treasury constant maturity yield",
-      "value": 5.02,
+      "value": 5.04,
       "unit": "%",
-      "date": "2026-12-22",
+      "date": "2026-12-24",
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "status": "ok",
-      "delta": 0.0,
-      "delta_date": "2026-12-21"
+      "delta": 0.01,
+      "delta_date": "2026-12-23"
     },
     "in_10y_yield": {
       "label": "India 10-year benchmark G-Sec yield",
-      "value": 7.2689,
+      "value": 7.2724,
       "unit": "%",
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "frequency": "daily",
       "source": "RBI Market Trends",
       "source_url": "https://www.rbi.org.in/home.aspx",
       "status": "ok",
-      "delta": 0.0217,
-      "delta_date": "2026-12-23",
+      "delta": 0.0035,
+      "delta_date": "2026-12-24",
       "instrument": "6.94% GS 2036",
       "note": "RBI quoted benchmark bond nearest 10-year maturity; not a constant-maturity series."
     },
     "usd_inr": {
       "label": "USD/INR (reference series)",
-      "value": 92.31,
+      "value": 92.84,
       "unit": "INR per USD",
-      "date": "2026-12-18",
+      "date": "2026-12-24",
       "frequency": "daily",
       "source": "Federal Reserve Board via FRED",
       "source_url": "https://fred.stlouisfed.org/series/DEXINUS",
       "status": "ok",
-      "delta": 0.02,
-      "delta_date": "2026-12-17"
+      "delta": -0.01,
+      "delta_date": "2026-12-23"
     }
   },
   "comparison": [
