@@ -428,6 +428,19 @@
    "actualDir": "flat",
    "hit": true,
    "status": "done"
+  },
+  {
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T16:16:07+05:30",
+   "cueScore": 0.263,
+   "cueLabel": "Mildly Positive",
+   "cueDir": "up",
+   "mood": 65,
+   "moodLabel": "Risk-On",
+   "actualGapPct": null,
+   "actualDir": null,
+   "hit": null,
+   "status": "pending"
   }
  ]
 }
